@@ -1,182 +1,78 @@
-# 💰 Sistema Bancário em C
+# Sistema Bancário Simples em C
 
-> Projeto acadêmico desenvolvido em Linguagem C com foco na aplicação de estruturas de controle, funções, validação de entradas e manipulação de dados em um ambiente de terminal.
+Projeto acadêmico de linha de comando para praticar funções, estruturas de controle, ponteiros e validação básica de entradas.
 
-## 📖 Visão Geral
+> **Aviso:** esta aplicação é apenas uma simulação educacional. A senha fica definida no código-fonte, os dados não são persistidos e não há controles de segurança adequados para uso financeiro real. Não utilize credenciais reais nem dados bancários reais.
 
-O Sistema Bancário é uma aplicação de console que simula operações bancárias essenciais, permitindo ao usuário autenticar-se e realizar transações financeiras básicas de forma segura e controlada.
+## Funcionalidades
 
-O projeto foi construído com ênfase em boas práticas de programação, modularização do código, validação de entradas e tratamento de exceções, proporcionando uma experiência consistente ao usuário.
+- autenticação demonstrativa por senha;
+- consulta do saldo inicial;
+- depósitos;
+- saques com verificação de saldo;
+- rejeição de valores não positivos;
+- mensagens para opções e entradas inválidas.
 
-## ✨ Funcionalidades
+A senha de demonstração definida no código é `1234`.
 
-- Autenticação por senha
-- Consulta de saldo da conta
-- Realização de depósitos
-- Realização de saques
-- Validação de entradas numéricas
-- Verificação de saldo disponível para saque
-- Tratamento de opções inválidas do menu
-- Encerramento seguro da aplicação
-
-## 🏗️ Arquitetura do Projeto
-
-O sistema foi estruturado utilizando funções independentes para garantir organização, reutilização e facilidade de manutenção.
-
-```text
-Sistema Bancário
-│
-├── exibirMenu()
-├── consultarSaldo()
-├── depositar()
-├── sacar()
-└── main()
-```
-
-### Responsabilidades das Funções
+## Organização do código
 
 | Função | Responsabilidade |
-|----------|------------------|
-| `exibirMenu()` | Exibir o menu principal |
-| `consultarSaldo()` | Mostrar o saldo atual |
-| `depositar()` | Realizar depósitos na conta |
-| `sacar()` | Realizar saques com validação de saldo |
-| `main()` | Controlar o fluxo geral do sistema |
+|---|---|
+| `exibirMenu()` | Apresenta as operações disponíveis |
+| `consultarSaldo(float saldo)` | Exibe o saldo atual |
+| `depositar(float *saldo)` | Valida e adiciona um valor ao saldo |
+| `sacar(float *saldo)` | Verifica o saldo e efetua o saque |
+| `main(void)` | Controla autenticação e fluxo principal |
 
-## 🔐 Autenticação
+## Compilar
 
-Antes do acesso ao sistema, o usuário deve informar uma senha válida.
+O arquivo-fonte chama-se `sistemabancario.c`.
 
-```text
-Senha padrão: 1234
-```
-
-Caso a senha esteja incorreta, o programa encerra a execução e bloqueia o acesso às funcionalidades bancárias.
-
-## 📋 Menu Principal
-
-```text
-=== SISTEMA BANCÁRIO ===
-1. Consultar saldo
-2. Depositar
-3. Sacar
-4. Sair
-```
-
-## ✅ Regras de Negócio
-
-### Consultar Saldo
-
-Exibe o saldo atual da conta formatado em reais (R$).
-
-### Depositar
-
-- Permite apenas valores positivos.
-- Atualiza automaticamente o saldo da conta.
-- Informa o novo saldo após a operação.
-
-### Sacar
-
-- Permite apenas valores positivos.
-- Verifica a disponibilidade de saldo.
-- Impede saques superiores ao saldo disponível.
-- Atualiza e exibe o novo saldo após a operação.
-
-## 🛡️ Tratamento de Erros
-
-O sistema possui mecanismos de validação para evitar falhas de execução:
-
-- Senha incorreta
-- Opções inexistentes no menu
-- Valores não numéricos
-- Depósitos com valor menor ou igual a zero
-- Saques com valor menor ou igual a zero
-- Saques superiores ao saldo disponível
-
-Exemplos de mensagens exibidas ao usuário:
-
-```text
-Opção inválida! Tente novamente.
-Entrada inválida. Digite um número inteiro.
-Entrada inválida. Digite um valor numérico.
-Saldo insuficiente para realizar esse saque.
-```
-
-## 🚀 Como Executar
-
-### Compilação
+Com GCC:
 
 ```bash
-gcc main.c -o sistema_bancario
+gcc -std=c11 -Wall -Wextra -Wpedantic sistemabancario.c -o sistema_bancario
 ```
 
-### Execução
-
-#### Windows
+Com Clang:
 
 ```bash
-sistema_bancario.exe
+clang -std=c11 -Wall -Wextra -Wpedantic sistemabancario.c -o sistema_bancario
 ```
 
-#### Linux / macOS
+## Executar
+
+Linux e macOS:
 
 ```bash
 ./sistema_bancario
 ```
 
-## 🧪 Exemplo de Uso
+Windows (MinGW):
 
-```text
-=== AUTENTICAÇÃO ===
-Digite a senha: 1234
-
-Acesso permitido. Bem-vindo!
-
-=== SISTEMA BANCÁRIO ===
-1. Consultar saldo
-2. Depositar
-3. Sacar
-4. Sair
-Escolha uma opção:
+```powershell
+.\\sistema_bancario.exe
 ```
 
-## 🛠️ Tecnologias Utilizadas
+## Conceitos praticados
 
-- Linguagem C
-- Biblioteca padrão `stdio.h`
-- Biblioteca padrão `string.h`
-- Compilador GCC
+- funções e decomposição de responsabilidades;
+- ponteiros para alterar o saldo;
+- estruturas condicionais (`if`, `else if`, `switch`);
+- laço `do-while`;
+- leitura de dados com `scanf`;
+- comparação de strings com `strcmp`;
+- validação básica de valores e opções.
 
-## 🎓 Competências Aplicadas
+## Limitações conhecidas e próximos passos
 
-Durante o desenvolvimento deste projeto foram utilizados conceitos fundamentais de programação:
+- a senha está fixa no código e não é armazenada com hash;
+- o saldo é reiniciado a cada execução;
+- valores monetários usam `float`; um sistema real deveria adotar uma representação decimal apropriada, por exemplo centavos inteiros;
+- o tratamento de entradas inválidas pode ser ampliado para recuperar a execução sem encerrar o programa;
+- faltam testes automatizados e persistência de dados.
 
-- Funções
-- Estruturas condicionais (`if`, `else if`, `switch`)
-- Estruturas de repetição (`do-while`)
-- Vetores de caracteres (Strings)
-- Ponteiros
-- Entrada e saída de dados
-- Tratamento de erros
-- Validação de dados
-- Modularização de código
+## Autor
 
-## 📈 Possíveis Evoluções
-
-- Cadastro de múltiplos usuários
-- Transferências entre contas
-- Histórico de transações
-- Persistência em arquivos
-- Criptografia de senhas
-- Interface gráfica
-- Integração com banco de dados
-
-## 👨‍💻 Autor
-
-**Walter Joni Alves Lavorat**
-
-Projeto desenvolvido para fins acadêmicos e de aprimoramento das competências em desenvolvimento de software utilizando Linguagem C.
-
----
-
-⭐ Se este projeto foi útil para você, considere deixar uma estrela no repositório.
+**Walter Joni Alves Lavorat** — [@JoniLavorat](https://github.com/JoniLavorat)

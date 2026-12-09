@@ -3,8 +3,7 @@
 
 #define SENHA_CORRETA "1234"
 
-// Função para exibir o menu principal
-void exibirMenu() {
+void exibirMenu(void) {
     printf("\n=== SISTEMA BANCÁRIO ===\n");
     printf("1. Consultar saldo\n");
     printf("2. Depositar\n");
@@ -13,12 +12,10 @@ void exibirMenu() {
     printf("Escolha uma opção: ");
 }
 
-// Função para consultar o saldo atual
 void consultarSaldo(float saldo) {
     printf("Seu saldo atual é: R$ %.2f\n", saldo);
 }
 
-// Função para realizar depósito
 void depositar(float *saldo) {
     float valor;
 
@@ -37,7 +34,6 @@ void depositar(float *saldo) {
     }
 }
 
-// Função para realizar saque
 void sacar(float *saldo) {
     float valor;
 
@@ -60,16 +56,20 @@ void sacar(float *saldo) {
 
 int main(void) {
     int opcao;
-    float saldo = 1000.0;
+    float saldo = 1000.0f;
     char senha[20];
 
     printf("=== SISTEMA BANCÁRIO ===\n");
     printf("Bem-vindo ao sistema bancário!\n");
-    printf("Este sistema permite consultar saldo,\n");
-    printf("realizar depósitos e saques com segurança.\n\n");
+    printf("Esta é uma simulação de consulta, depósito e saque.\n\n");
     printf("=== AUTENTICAÇÃO ===\n");
     printf("Digite a senha: ");
-    scanf("%s", senha);
+
+    /* Limita a leitura a 19 caracteres e reserva espaço para '\0'. */
+    if (scanf("%19s", senha) != 1) {
+        printf("Não foi possível ler a senha.\n");
+        return 1;
+    }
 
     if (strcmp(senha, SENHA_CORRETA) != 0) {
         printf("Senha incorreta! Acesso negado.\n");
@@ -102,7 +102,6 @@ int main(void) {
             default:
                 printf("Opção inválida! Tente novamente.\n");
         }
-
     } while (opcao != 4);
 
     return 0;

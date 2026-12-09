@@ -2,7 +2,16 @@
 
 Projeto acadêmico de linha de comando para praticar funções, estruturas de controle, ponteiros e validação básica de entradas.
 
-> **Aviso:** esta aplicação é apenas uma simulação educacional. A senha fica definida no código-fonte, os dados não são persistidos e não há controles de segurança adequados para uso financeiro real. Não utilize credenciais reais nem dados bancários reais.
+> **Aviso:** esta aplicação é apenas uma simulação educacional. A senha fica definida no código-fonte, os dados não são persistidos e não há controles de segurança adequados para uso financeiro real. Não utilize credenciais ou dados bancários reais.
+
+## Estrutura
+
+```text
+.
+├── c/
+│   └── sistemabancario.c
+└── README.md
+```
 
 ## Funcionalidades
 
@@ -15,30 +24,18 @@ Projeto acadêmico de linha de comando para praticar funções, estruturas de co
 
 A senha de demonstração definida no código é `1234`.
 
-## Organização do código
-
-| Função | Responsabilidade |
-|---|---|
-| `exibirMenu()` | Apresenta as operações disponíveis |
-| `consultarSaldo(float saldo)` | Exibe o saldo atual |
-| `depositar(float *saldo)` | Valida e adiciona um valor ao saldo |
-| `sacar(float *saldo)` | Verifica o saldo e efetua o saque |
-| `main(void)` | Controla autenticação e fluxo principal |
-
 ## Compilar
-
-O arquivo-fonte chama-se `sistemabancario.c`.
 
 Com GCC:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic sistemabancario.c -o sistema_bancario
+gcc -std=c11 -Wall -Wextra -Wpedantic c/sistemabancario.c -o sistema_bancario
 ```
 
 Com Clang:
 
 ```bash
-clang -std=c11 -Wall -Wextra -Wpedantic sistemabancario.c -o sistema_bancario
+clang -std=c11 -Wall -Wextra -Wpedantic c/sistemabancario.c -o sistema_bancario
 ```
 
 ## Executar
@@ -65,7 +62,7 @@ Windows (MinGW):
 - comparação de strings com `strcmp`;
 - validação básica de valores e opções.
 
-## Limitações conhecidas e próximos passos
+## Limitações conhecidas
 
 - a senha está fixa no código e não é armazenada com hash;
 - o saldo é reiniciado a cada execução;

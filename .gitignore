@@ -1,0 +1,28 @@
+# Executaveis compilados
+*.o
+*.out
+a.out
+sistemabancario
+/aulas/aula1
+/aulas/aula27
+/aulas/aula28
+/aulas/aula29
+/aulas/aula30
+/aulas/aula31
+/aulas/aula32
+/aulas/aula33
+/aulas/aula34
+/exercicios/calculadora
+/exercicios/inplace
+
+# Depuracao do macOS
+*.dSYM/
+
+# Repositorio Git aninhado
+tetris-em-c/
+
+# Configuracao local do VS Code
+.vscode/
+
+# Arquivos do macOS
+.DS_Store

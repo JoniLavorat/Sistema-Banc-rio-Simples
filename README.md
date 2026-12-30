@@ -4,23 +4,36 @@ Projeto acadêmico de linha de comando para praticar funções, estruturas de co
 
 > **Aviso:** esta aplicação é apenas uma simulação educacional. A senha fica definida no código-fonte, os dados não são persistidos e não há controles de segurança adequados para uso financeiro real. Não utilize credenciais ou dados bancários reais.
 
-## Estrutura
+O Sistema Bancário é uma aplicação de console que simula operações bancárias essenciais, permitindo ao usuário autenticar-se e realizar transações financeiras básicas de forma segura e controlada.
 
-```text
-.
-├── c/
-│   └── sistemabancario.c
-└── README.md
-```
+O projeto foi construído com ênfase em boas práticas de programação, modularização do código, validação de entradas e tratamento de exceções, proporcionando uma experiência consistente ao usuário.
+
+## Organização
+
+- `sistemabancario.c`: código do sistema bancário descrito neste README.
+- `aulas/`: códigos e arquivos relacionados às aulas numeradas.
+- `exercicios/`: exercícios independentes e seus arquivos de apoio.
+- `projetos/tetris/`: versão comentada e arquivos locais do Tetris.
 
 ## Funcionalidades
 
-- autenticação demonstrativa por senha;
-- consulta do saldo inicial;
-- depósitos;
-- saques com verificação de saldo;
-- rejeição de valores não positivos;
-- mensagens para opções e entradas inválidas.
+- Autenticação por senha
+- Consulta de saldo da conta
+- Realização de depósitos
+- Realização de saques
+- Validação de entradas numéricas
+- Verificação de saldo disponível para saque
+- Tratamento de opções inválidas do menu
+- Encerramento seguro da aplicação
+
+```text
+.
+├── sistemabancario.c
+├── aulas/
+├── exercicios/
+├── projetos/
+└── README.md
+```
 
 A senha de demonstração definida no código é `1234`.
 
@@ -29,7 +42,7 @@ A senha de demonstração definida no código é `1234`.
 Com GCC:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic c/sistemabancario.c -o sistema_bancario
+gcc -std=c11 -Wall -Wextra -Wpedantic sistemabancario.c -o sistema_bancario
 ```
 
 Com Clang:
